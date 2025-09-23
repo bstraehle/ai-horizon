@@ -57,6 +57,30 @@ import { GameStateMachine } from "./core/GameStateMachine.js";
 import { EventHandlers } from "./systems/EventHandlers.js";
 /** @typedef {import('./types.js').GameState} GameState */
 
+// Lightweight offline bootstrap: if user loads while offline, avoid remote leaderboard attempts.
+// Re-enable remote sync automatically once an online event fires.
+try {
+  if (typeof navigator !== "undefined" && navigator && navigator.onLine === false) {
+    LeaderboardManager.IS_REMOTE = false;
+    window.addEventListener(
+      "online",
+      () => {
+        LeaderboardManager.IS_REMOTE = true;
+        // Optionally trigger a background refresh of leaderboard after reconnection.
+        try {
+          const el = document.getElementById("leaderboardList");
+          if (el) LeaderboardManager.render(el); // this schedules remote load respecting cooldown
+        } catch (_) {
+          /* ignore */
+        }
+      },
+      { once: true }
+    );
+  }
+} catch (_) {
+  /* ignore */
+}
+
 /**
  * Main game class for AIHorizon.
  * Handles game state, rendering, input, and logic for the arcade shooter.
