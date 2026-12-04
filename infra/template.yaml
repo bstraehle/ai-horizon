@@ -41,7 +41,7 @@ Resources:
       Role: arn:aws:iam::819097794827:role/service-role/ai-horizon-analysis-role-jj8nlat7
       FileSystemConfigs: []
       FunctionName: ai-horizon-analysis
-      Runtime: nodejs22.x
+      Runtime: nodejs24.x
       PackageType: Zip
       LoggingConfig:
         LogFormat: Text
@@ -399,7 +399,7 @@ Resources:
       Role: arn:aws:iam::819097794827:role/service-role/ai-horizon-leaderboard
       FileSystemConfigs: []
       FunctionName: ai-horizon-leaderboard
-      Runtime: nodejs22.x
+      Runtime: nodejs24.x
       PackageType: Zip
       LoggingConfig:
         LogFormat: Text
@@ -696,7 +696,7 @@ Resources:
       Role: arn:aws:iam::819097794827:role/ai-horizon-purchases
       FileSystemConfigs: []
       FunctionName: ai-horizon-purchases
-      Runtime: nodejs22.x
+      Runtime: nodejs24.x
       PackageType: Zip
       LoggingConfig:
         LogFormat: Text
