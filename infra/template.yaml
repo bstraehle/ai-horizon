@@ -961,7 +961,11 @@ Resources:
           SmoothStreaming: false
           CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
         Staging: false
-        CustomErrorResponses: []
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 404
+            ResponsePagePath: /404.html
+            ErrorCachingMinTTL: 300
         ContinuousDeploymentPolicyId: ""
         OriginGroups:
           Quantity: 0
