@@ -39,8 +39,46 @@
     <link rel="manifest" href="/manifest.webmanifest" crossorigin="anonymous" />
     <link rel="stylesheet" href="style.css" />
     <link rel="preload" href="dist/bundle.js" as="script" />
+    <link rel="alternate" type="text/markdown" href="/index.md" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["VideoGame", "SoftwareApplication"],
+        "@id": "https://www.agentmode.dev/#game",
+        "name": "AI HORIZON",
+        "url": "https://www.agentmode.dev/",
+        "description": "Arcade-style space shooter: collect stars, blast asteroids and beat the 90-second clock, with an AI officer's debrief after every mission.",
+        "genre": ["Arcade", "Shooter"],
+        "gamePlatform": ["Web browser", "Android"],
+        "operatingSystem": "Web, Android",
+        "applicationCategory": "GameApplication",
+        "playMode": "SinglePlayer",
+        "image": "https://www.agentmode.dev/og-image.png",
+        "installUrl": "https://play.google.com/store/apps/details?id=dev.agentmode.aihorizon",
+        "sameAs": ["https://play.google.com/store/apps/details?id=dev.agentmode.aihorizon"],
+        "author": {
+          "@type": "Person",
+          "name": "Bernd Straehle",
+          "sameAs": [
+            "https://www.linkedin.com/in/bstraehle/",
+            "https://github.com/bstraehle",
+            "https://www.tourofcalifornia.org/2006/01/bernd-straehle.html"
+          ]
+        }
+      }
+    </script>
   </head>
   <body>
+    <noscript
+      ><h1>AI HORIZON</h1>
+      <p>
+        An arcade-style space shooter: collect stars, blast asteroids and beat the 90-second clock.
+        This game needs JavaScript. <a href="/about.html">About and controls</a> ·
+        <a href="https://play.google.com/store/apps/details?id=dev.agentmode.aihorizon"
+          >Google Play</a
+        >
+      </p></noscript
+    >
     <noscript>
       <div class="noscript-warning" role="alert">
         This game requires JavaScript to run. Please enable JavaScript and reload.
