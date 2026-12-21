@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "AI HORIZON",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "sideEffects": false,
   "scripts": {
