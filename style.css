@@ -370,6 +370,22 @@ body {
 .action-link[hidden] {
   display: none;
 }
+/* Debrief language options (ui/DebriefLanguagePicker.js): a row of links under the
+   "Debrief: …" link; the current choice is marked with aria-pressed. */
+.language-menu {
+  display: block;
+}
+.language-menu[hidden] {
+  display: none;
+}
+.language-option {
+  margin-top: var(--space-2);
+}
+.language-option[aria-pressed="true"] {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
 .post-game-message {
   color: var(--color-text-secondary);
   margin-bottom: var(--space-5);

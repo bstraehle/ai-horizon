@@ -511,6 +511,13 @@ export const CONFIG = deepFreeze({
       TICK_MS: 100,
     },
   },
+  /**
+   * Debrief language picked on the start and leaderboard screens (managers/DebriefLanguage.js),
+   * remembered on this device under STORAGE_KEY; unset means Auto (the device's language).
+   */
+  DEBRIEF_LANGUAGE: {
+    STORAGE_KEY: "aiHorizonDebriefLanguage",
+  },
   /** Recent missions remembered on this device for the debrief's story hooks (RunHistory). */
   HISTORY: {
     STORAGE_KEY: "aiHorizonRunHistory",

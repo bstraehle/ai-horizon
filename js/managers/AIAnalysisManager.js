@@ -7,6 +7,7 @@ import { prefersReducedMotion } from "../utils/motion.js";
 import { typewrite } from "../ui/Typewriter.js";
 import { LeaderboardManager } from "./LeaderboardManager.js";
 import { FocusManager } from "./FocusManager.js";
+import { debriefLocale } from "./DebriefLanguage.js";
 
 /** Typing pace for the headline when there is no voice to follow, and its bounds. */
 const TYPE_MS_PER_CHAR = 32;
@@ -284,9 +285,7 @@ export class AIAnalysisManager {
     history = null
   ) {
     if (!container) return;
-    const locale =
-      (runSummary && runSummary.device && runSummary.device.locale) ||
-      (typeof navigator !== "undefined" ? navigator.language : null);
+    const locale = (runSummary && runSummary.device && runSummary.device.locale) || debriefLocale();
     const labels = debriefLabels(locale);
     const commander = commanderOf(history);
     const sender = labels[commander];
