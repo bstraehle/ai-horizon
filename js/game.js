@@ -67,6 +67,8 @@ import { attachDevTools } from "./ui/DevTools.js";
 import { initShareLink } from "./ui/Share.js";
 import { initSoundToggles } from "./ui/SoundToggle.js";
 import { initUpgradeLinks } from "./ui/UpgradeLink.js";
+import { initDebriefLanguagePickers } from "./ui/DebriefLanguagePicker.js";
+import { debriefLocale } from "./managers/DebriefLanguage.js";
 import { getPurchases } from "./managers/PurchaseManager.js";
 import { MouseCapture, isMouseEvent } from "./ui/MouseCapture.js";
 import { ControlsHint } from "./ui/ControlsHint.js";
@@ -353,6 +355,7 @@ class AIHorizon {
     initShareLink(document.getElementById("shareLink"), () => this.score);
     initSoundToggles(this.audio);
     initUpgradeLinks(getPurchases());
+    initDebriefLanguagePickers();
     getPurchases().init();
     this._unsubscribeEvents = EventHandlers.register(this);
 
@@ -1386,8 +1389,9 @@ class AIHorizon {
           const ua = typeof navigator !== "undefined" ? navigator.userAgent : null;
           const width = typeof window !== "undefined" ? window.innerWidth : null;
           const height = typeof window !== "undefined" ? window.innerHeight : null;
-          const locale =
-            typeof navigator !== "undefined" && navigator.language ? navigator.language : null;
+          // The debrief's language (picked on the start screen, else the device's); see
+          // managers/DebriefLanguage.js.
+          const locale = debriefLocale();
           const timeZone =
             typeof Intl !== "undefined" && Intl.DateTimeFormat
               ? new Intl.DateTimeFormat().resolvedOptions().timeZone || null

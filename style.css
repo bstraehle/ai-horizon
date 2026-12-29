@@ -370,6 +370,37 @@ body {
 .action-link[hidden] {
   display: none;
 }
+/* Debrief language options (ui/DebriefLanguagePicker.js): a row of links under the
+   "Debrief: …" link; the current choice is marked with aria-pressed. */
+.language-menu {
+  display: block;
+}
+.language-menu[hidden] {
+  display: none;
+}
+.language-option {
+  margin-top: var(--space-2);
+}
+.language-option[aria-pressed="true"] {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+/* Short (landscape) screens: one sideways-scrolling row, so opening it adds a single line; the
+   overlays disable vertical touch scrolling, which would strand wrapped rows off-screen. */
+@media (max-height: 500px) {
+  .language-menu {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    touch-action: pan-x;
+    white-space: nowrap;
+    /* Take the dialog's width instead of widening it to the row's length. */
+    min-width: 100%;
+    width: 0;
+  }
+}
 .post-game-message {
   color: var(--color-text-secondary);
   margin-bottom: var(--space-5);
