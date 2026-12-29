@@ -12,8 +12,9 @@ import { LocalStorageAdapter } from "../adapters/LocalStorageAdapter.js";
  *
  * - Auto: the first of the browser's preferred languages (`navigator.languages`, which in the
  *   Play app is Chrome's language list) that the debrief supports, else English.
- * - A picked language keeps the device's regional variant when the browser lists one (Español on
- *   an es-MX device gives "es-MX", so the voice keeps its accent), else the bare code ("es").
+ * - A picked language keeps the device's regional variant when the browser lists one, even after
+ *   the bare code (Español with ["es", "es-MX"] gives "es-MX", so the voice keeps its accent),
+ *   else the first listed tag of that language, else the bare code ("es").
  */
 
 /** @typedef {"auto"|"en"|"es"|"de"|"fr"|"it"|"nl"|"pl"|"pt"|"ko"} DebriefLanguageChoice */
@@ -85,7 +86,8 @@ export function preferredLanguages(nav) {
 export function resolveDebriefLocale(choice, nav) {
   const tags = preferredLanguages(nav);
   if (isDebriefLanguageChoice(choice) && choice !== "auto") {
-    return tags.find((t) => languageOf(t) === choice) || choice;
+    const same = tags.filter((t) => languageOf(t) === choice);
+    return same.find((t) => /[-_]/.test(t)) || same[0] || choice;
   }
   return tags.find((t) => CODES.has(languageOf(t))) || "en";
 }

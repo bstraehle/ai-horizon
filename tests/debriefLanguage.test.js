@@ -48,6 +48,8 @@ describe("DebriefLanguage", () => {
   it("a picked language keeps the device's regional variant when listed", () => {
     expect(resolveDebriefLocale("es", nav("en-US", "es-MX"))).toBe("es-MX");
     expect(resolveDebriefLocale("es", nav("en-US"))).toBe("es");
+    expect(resolveDebriefLocale("es", nav("es", "es-MX"))).toBe("es-MX");
+    expect(resolveDebriefLocale("es", nav("es", "en-US"))).toBe("es");
     expect(resolveDebriefLocale("pt", nav("pt_BR"))).toBe("pt_BR");
     expect(resolveDebriefLocale("ko", null)).toBe("ko");
   });
@@ -179,6 +181,14 @@ describe("initDebriefLanguagePickers", () => {
 
     el("d2").click();
     expect(menuOf("d2").hidden).toBe(false);
+    el("outside").click();
+    expect(menuOf("d2").hidden).toBe(true);
+  });
+
+  it("closes on outside presses a focus lock swallows on document", () => {
+    initDebriefLanguagePickers(doc, { storage, navigator: nav("en-US") });
+    el("d2").click();
+    doc.addEventListener("click", (e) => e.stopImmediatePropagation(), true);
     el("outside").click();
     expect(menuOf("d2").hidden).toBe(true);
   });

@@ -15,7 +15,10 @@ import {
  * "Debrief: Español" once picked) and toggles a row of options right after it: Auto plus every
  * language of managers/DebriefLanguage.js, each named in its own language (with its `lang`). Picking
  * one stores it on this device, relabels every picker, closes the row and returns focus to the
- * link. Escape or a click outside closes the row too.
+ * link. Escape or a press outside closes the row too; outside presses are watched on `window` in
+ * the capture phase, before the overlays' focus locks (which listen on `document`) swallow them.
+ * Opening a row scrolls it into view; on short screens it is a single sideways-scrolling strip
+ * (style.css), since the overlays disable vertical touch scrolling.
  *
  * Links (not buttons or a `<select>`) for the same reason as the Sound and Share controls: the
  * overlays' focus locks only let links take focus besides their primary button. Space activates
@@ -106,6 +109,13 @@ export function initDebriefLanguagePickers(doc = document, opts = {}) {
     const open = p.menu.hidden;
     closeAll();
     setOpen(p, open);
+    if (open) {
+      try {
+        p.menu.scrollIntoView({ block: "nearest", inline: "nearest" });
+      } catch {
+        /* scrolling optional */
+      }
+    }
   };
   /** @param {Event} e */
   const onOption = (e) => {
@@ -135,7 +145,7 @@ export function initDebriefLanguagePickers(doc = document, opts = {}) {
     el.click();
   };
   /** @param {Event} e */
-  const onDocClick = (e) => {
+  const onOutside = (e) => {
     const target = /** @type {Node|null} */ (e.target);
     if (pickers.some((p) => p.toggle.contains(target) || p.menu.contains(target))) return;
     closeAll();
@@ -149,7 +159,10 @@ export function initDebriefLanguagePickers(doc = document, opts = {}) {
       a.addEventListener("keydown", onKey);
     }
   }
-  doc.addEventListener("click", onDocClick);
+  if (win) {
+    win.addEventListener("pointerdown", onOutside, true);
+    win.addEventListener("click", onOutside, true);
+  }
   render();
 
   return () => {
@@ -160,6 +173,9 @@ export function initDebriefLanguagePickers(doc = document, opts = {}) {
       p.toggle.removeAttribute("aria-expanded");
       p.menu.remove();
     }
-    doc.removeEventListener("click", onDocClick);
+    if (win) {
+      win.removeEventListener("pointerdown", onOutside, true);
+      win.removeEventListener("click", onOutside, true);
+    }
   };
 }
